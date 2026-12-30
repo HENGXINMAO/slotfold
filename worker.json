@@ -1,0 +1,17 @@
+{
+  "job": "Daily agent handoff",
+  "timeZone": "UTC",
+  "workerTimeZone": "America/New_York",
+  "from": "2026-11-01",
+  "through": "2026-11-01",
+  "times": ["06:15"],
+  "fold": "first",
+  "gap": "skip",
+  "toleranceSeconds": 45,
+  "runs": [
+    {"id": "launch-01", "at": "2026-11-01T05:15:00Z"},
+    {"id": "launch-02", "at": "2026-11-01T06:15:00Z"},
+    {"id": "launch-03", "at": "2026-11-01T06:15:15Z"},
+    {"id": "launch-04", "at": "2026-11-01T06:15:30Z"}
+  ]
+}

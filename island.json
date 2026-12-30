@@ -1,0 +1,15 @@
+{
+  "job": "Port status digest",
+  "timeZone": "Australia/Lord_Howe",
+  "from": "2026-10-04",
+  "through": "2026-10-04",
+  "times": ["01:45", "02:05", "02:20", "03:00"],
+  "fold": "first",
+  "gap": "next",
+  "toleranceSeconds": 30,
+  "runs": [
+    {"id": "is-91", "at": "2026-10-03T15:15:02Z"},
+    {"id": "is-92", "at": "2026-10-03T15:30:03Z"},
+    {"id": "is-93", "at": "2026-10-03T16:00:00Z"}
+  ]
+}

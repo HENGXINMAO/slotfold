@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Slotfold · Launch audit</title>
+    <style>
+      {{CSS}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M2 11 16 3l14 8-14 8z" fill="currentColor" />
+            <path d="M3 17l13 7 13-7" fill="none" stroke="#27766c" stroke-width="3.4" />
+            <path d="M3 23l13 7 13-7" fill="none" stroke="#d96739" stroke-width="3.4" /></svg
+          >Slotfold
+        </div>
+        <span class="muted sub">Schedule audit</span>
+        <nav aria-label="Case actions">
+          <button id="open">Open JSON</button>
+          <input type="file" id="file" accept=".json" hidden />
+          <button id="edit">Edit case</button>
+          <button class="ink" id="export">Export audit ↓</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <p id="error" role="alert" hidden></p>
+      <div class="title">
+        <div>
+          <p id="range" class="over"></p>
+          <h1 id="job"></h1>
+        </div>
+        <div class="stats" aria-live="polite">
+          <div><strong id="matched"></strong>Matched</div>
+          <div><strong id="missing"></strong>Missing</div>
+          <div><strong id="extra"></strong>Extra</div>
+          <div title="Slots with multiple equally optimal outcomes">
+            <strong id="ties"></strong>Tied slots
+          </div>
+        </div>
+      </div>
+      <div class="desk">
+        <aside class="settings">
+          <h2>Schedule</h2>
+          <p id="zone"></p>
+          <p id="days" class="muted"></p>
+          <div id="times"></div>
+          <hr />
+          <fieldset>
+            <legend>Repeated times</legend>
+            <div class="switch">
+              <label><input type="radio" name="fold" value="first" /><span>First</span></label>
+              <label><input type="radio" name="fold" value="last" /><span>Last</span></label>
+              <label><input type="radio" name="fold" value="both" /><span>Both</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Skipped times</legend>
+            <div class="switch">
+              <label><input type="radio" name="gap" value="skip" /><span>Omit</span></label>
+              <label><input type="radio" name="gap" value="next" /><span>Next valid</span></label>
+            </div>
+          </fieldset>
+          <label class="tol" for="tolerance"
+            >Tolerance (± sec)<input
+              id="tolerance"
+              type="number"
+              min="0"
+              max="3600"
+              step="1"
+              required
+          /></label>
+          <div id="effect"></div>
+          <button id="caseDownload" class="minor">Download case ↓</button>
+        </aside>
+        <section class="chart">
+          <div class="spread">
+            <h2>Launch map</h2>
+            <div class="pages">
+              <button id="back" aria-label="Previous page">←</button> <span id="page"></span
+              ><button id="forward" aria-label="Next page">→</button>
+            </div>
+          </div>
+          <div class="axis"><span id="left"></span><span id="right"></span></div>
+          <div id="map"></div>
+          <div class="legend">
+            <span>Paired</span><span>Other optimum</span><span>Unpaired</span>
+          </div>
+          <p class="muted hint">
+            Select a time to inspect it. Rows show order, not elapsed time.
+          </p>
+        </section>
+        <aside class="inspector">
+          <h2>Inspection</h2>
+          <div id="info" aria-live="polite"></div>
+          <hr />
+          <h3>Clock changes</h3>
+          <div id="changes"></div>
+        </aside>
+      </div>
+      <footer>
+        <div>
+          <label for="demo">Try another case</label>
+          <select id="demo">
+            <option value="">Choose…</option>
+            <option value="input">Reset to file</option>
+            <option value="triage">New York · Clock back</option>
+            <option value="island">Lord Howe · Clock forward</option>
+            <option value="worker">UTC job · New York worker</option>
+          </select>
+        </div>
+        <span>Computed in this browser · No data sent</span>
+      </footer>
+    </main>
+    <dialog id="editor">
+      <h2>Edit case JSON</h2>
+      <p>One job, local schedule, UTC starts. Changes stay in this tab until downloaded.</p>
+      <textarea id="source" aria-label="Case JSON" spellcheck="false"></textarea>
+      <p id="invalid" role="alert"></p>
+      <nav>
+        <button id="cancel">Cancel</button><button id="apply" class="ink">Apply case</button>
+      </nav>
+    </dialog>
+    <script type="application/json" id="cases">
+      {{DATA}}
+    </script>
+    <script>
+      {{ENGINE}}
+    </script>
+    <script>
+      {{VIEW}}
+    </script>
+  </body>
+</html>
